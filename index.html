@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#6d5536" />
+<meta name="description" content="Vicente — un amor para toda la vida. Álbum digital privado." />
+<title>Vicente · Un amor para toda la vida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#eee4cf;--paper:#fffaf0;--paper2:#f8efd9;--brown:#604522;--brown2:#7a5b34;--olive:#78845a;--terracotta:#c77954;--ink:#3f3326;--line:#d8c6a4;--shadow:0 28px 65px rgba(62,43,22,.22)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--cream);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif}body{overflow-x:hidden}button,input{font:inherit}.hidden{display:none!important}.script{font-family:'Caveat',cursive}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:radial-gradient(#8c7048 .55px,transparent .55px);background-size:18px 18px;mix-blend-mode:multiply;z-index:0}
+.paw,.heart,.bone,.house{position:absolute;pointer-events:none;user-select:none;opacity:.35}.paw{color:#a9824e}.heart{color:var(--terracotta)}.bone{color:#b6925f}.house{color:var(--olive)}
+.access{position:fixed;inset:0;z-index:100;background:rgba(61,46,30,.48);backdrop-filter:blur(10px);display:grid;place-items:center;padding:20px}.access-card{width:min(440px,100%);background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:42px 34px;text-align:center;box-shadow:0 25px 80px rgba(0,0,0,.28);position:relative}.access-card .mini-paw{font-size:38px}.access-card h2{font-family:'Caveat';font-size:58px;margin:5px 0;color:var(--brown)}.access-card p{margin:5px 0 20px}.pass-wrap{display:flex;border:1px solid #cdb991;border-radius:14px;overflow:hidden;background:white;margin-bottom:12px}.pass-wrap input{border:0;outline:0;padding:15px;width:100%;text-align:center}.access-btn{width:100%;border:0;background:var(--olive);color:white;border-radius:12px;padding:14px;font-weight:700;cursor:pointer}.error{color:#a64e35;font-size:13px;min-height:20px}
+#album{display:none;position:relative;z-index:1;min-height:100svh}.album-stage{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:24px 16px 82px;position:relative}.book-wrap{width:min(1220px,96vw);height:min(760px,calc(100svh - 130px));min-height:540px;perspective:2200px;position:relative}.book{width:100%;height:100%;position:relative;display:flex;transform-style:preserve-3d;border-radius:12px 18px 18px 12px;box-shadow:var(--shadow);overflow:hidden;background:#eadfc8}.book:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:18px;transform:translateX(-50%);background:linear-gradient(90deg,rgba(74,48,24,.08),rgba(255,255,255,.55) 40%,rgba(74,48,24,.12));box-shadow:inset 0 0 10px rgba(69,45,20,.12);z-index:20;pointer-events:none}.book:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:12px 18px 18px 12px;box-shadow:inset 0 0 0 1px rgba(112,84,45,.25),inset 0 0 30px rgba(85,56,24,.08);z-index:21}.book.cover-mode:before{display:none}.book.cover-mode:after{box-shadow:inset 0 0 0 1px rgba(112,84,45,.25),inset 0 0 30px rgba(85,56,24,.08),0 24px 55px rgba(62,43,22,.24)}.cover-overlay{position:absolute!important;left:3.2%!important;top:3.2%!important;width:93.6%!important;height:93.6%!important;flex:none!important;z-index:50!important;border:0!important;border-radius:10px 14px 14px 10px!important;transform-origin:left center!important;transform:rotateY(0deg) translateZ(10px);transition:transform 1.18s cubic-bezier(.2,.78,.14,1),box-shadow 1.18s ease;box-shadow:0 26px 42px rgba(55,36,16,.30),14px 18px 30px rgba(55,36,16,.14),inset 0 0 0 1px rgba(112,84,45,.30),inset 8px 0 18px rgba(91,60,28,.10)!important;backface-visibility:hidden;will-change:transform;overflow:visible!important}.cover-overlay:before{content:"";position:absolute;left:12px;right:7px;bottom:-15px;height:17px;border-radius:0 0 8px 8px;background:repeating-linear-gradient(to bottom,#cdbb98 0,#cdbb98 1px,#eee2c8 1px,#eee2c8 3px);box-shadow:0 5px 10px rgba(54,35,16,.18);z-index:-1;pointer-events:none}.cover-overlay:after{content:"";position:absolute;right:-5px;top:12px;bottom:12px;width:7px;border-radius:0 4px 4px 0;background:linear-gradient(90deg,rgba(104,72,36,.14),rgba(255,255,255,.42));box-shadow:2px 0 7px rgba(59,39,19,.12);z-index:6;pointer-events:none}.cover-overlay.opening{transform:rotateY(-178deg) translateZ(10px);box-shadow:3px 6px 12px rgba(55,36,16,.10)!important}.cover-overlay .page-inner{padding:0}.cover-overlay .cover-copy{padding:clamp(34px,6vw,76px)}.cover-overlay .open-cover-btn{position:relative;z-index:8}.cover-underlay{position:absolute;inset:0;display:flex;z-index:1;background:#f8efd9;padding:0}.cover-underlay>.page{height:100%;flex:1 1 50%}.cover-underlay>.page.left{border-radius:12px 0 0 12px;border-right:0}.cover-underlay>.page.right{border-radius:0 12px 12px 0;border-left:0}.page{position:relative;flex:1 1 50%;min-width:0;height:100%;background:var(--paper);border:1px solid #d9c7a5;overflow:hidden;box-shadow:inset 0 0 18px rgba(69,45,20,.05);transition:transform .7s cubic-bezier(.2,.72,.15,1),opacity .7s ease}.page.left{border-radius:12px 0 0 12px;border-right:0}.page.right{border-radius:0 12px 12px 0;border-left:0}.page.hidden-page{display:none}.page:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(80,50,20,.06),transparent 8%,transparent 90%,rgba(80,50,20,.035));z-index:5}.page-inner{height:100%;padding:clamp(24px,4vw,52px);position:relative;overflow:hidden}.page-content{height:100%;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}.page-num{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font-family:'Caveat',cursive;font-size:22px;color:#8b775c;z-index:10}.page-num:before,.page-num:after{content:"✦";font-size:10px;margin:0 10px;color:var(--olive)}
+.cover{background:linear-gradient(135deg,#e5cfaa 0%,#d9bd8e 100%);border:1px solid #bfa174!important;border-radius:18px!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.24),inset 18px 0 0 rgba(105,74,38,.10),inset -8px 0 16px rgba(75,48,22,.13),0 22px 45px rgba(62,43,22,.28);overflow:hidden}.cover .page-inner{padding:clamp(34px,6vw,76px)}.cover-copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:2}.cover h1{font-family:'Caveat';font-size:clamp(100px,13vw,180px);line-height:.82;margin:10px 0 14px;color:var(--brown);font-weight:600;text-shadow:0 1px 0 rgba(255,255,255,.28)}.cover h2{font-size:clamp(26px,3.2vw,40px);font-weight:600;color:var(--brown);margin:0 0 22px}.cover .cover-deco{position:absolute;inset:0;pointer-events:none}.cover .cover-deco .paw{font-size:44px}.cover .cover-deco .bone{font-size:30px}.cover .cover-deco .heart{font-size:30px}.cover .cover-deco .house{font-size:38px}.cover-spine{position:absolute;left:0;top:0;bottom:0;width:34px;background:linear-gradient(90deg,rgba(78,48,20,.34),rgba(255,255,255,.32) 32%,rgba(92,60,28,.10) 72%,rgba(92,60,28,.02));box-shadow:inset -2px 0 4px rgba(69,45,20,.15),4px 0 10px rgba(68,43,18,.08);z-index:4;pointer-events:none}.cover-edge{position:absolute;right:18px;top:12px;bottom:12px;width:2px;background:rgba(101,70,34,.16);box-shadow:0 0 10px rgba(101,70,34,.08);z-index:4;pointer-events:none}.cover-overlay .cover-copy{transform:translateZ(1px)}.book-wrap:has(.cover-overlay){filter:drop-shadow(0 16px 18px rgba(63,43,23,.10))}.open-cover-btn{margin-top:26px;border:1px solid #b89b68;background:rgba(120,132,90,.96);color:#fffaf0;border-radius:999px;padding:11px 24px;font-weight:700;cursor:pointer;box-shadow:0 8px 18px rgba(71,55,29,.18);transition:transform .18s ease,box-shadow .18s ease}.open-cover-btn:hover{transform:translateY(-2px);box-shadow:0 11px 24px rgba(71,55,29,.22)}.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:var(--olive);font-weight:700}.years{display:inline-flex;align-items:center;gap:10px;color:var(--brown2);font-weight:700}.years:before,.years:after{content:"";width:32px;height:1px;background:var(--line)}
+.dedication-page{background:#fbf4e4}.dedication-page .page-content{text-align:center;align-items:center;padding:0 8%}.dedication-page h2{font-family:'Caveat';font-size:clamp(44px,6vw,70px);line-height:1;color:var(--brown);margin:14px 0}.dedication-page p{max-width:650px;color:#6f5e49;font-size:18px;line-height:1.65;margin:0}.dedication-page .dedication-mark{font-size:42px;margin:20px 0 4px;letter-spacing:10px}.index-page{background:#fbf4e4}.index-page .page-content{justify-content:flex-start;padding-top:4%}.index-title{font-family:'Caveat';font-size:64px;color:var(--brown);text-align:center;margin:0 0 8px}.index-sub{text-align:center;color:#78654e;margin:0 0 30px}.index-list{width:min(650px,100%);margin:auto;border-top:1px solid var(--line)}.index-row{display:flex;align-items:baseline;gap:12px;padding:13px 4px;border-bottom:1px solid var(--line);font-family:'Caveat';font-size:27px;color:var(--brown)}.index-row .dots{flex:1;border-bottom:1px dotted #bca57e;transform:translateY(-5px)}.index-row .pg{font-family:'DM Sans';font-size:14px;font-weight:700;color:var(--olive)}
+.chapter-page{background:#f5ead1}.chapter-page .page-content{text-align:center;align-items:center}.chapter-label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--olive);background:#e1dfc7;padding:6px 14px;border-radius:6px}.chapter-page h2{font-family:'Caveat';font-size:clamp(60px,9vw,100px);line-height:.85;color:var(--brown);margin:20px 0 8px}.chapter-page p{max-width:500px;color:#75634c;font-size:17px;margin:0 auto}.chapter-deco{font-size:54px;margin-top:25px;letter-spacing:16px}.chapter-page .paw1{top:14%;left:9%;font-size:48px}.chapter-page .paw2{bottom:14%;right:9%;font-size:42px}.chapter-page .house1{top:18%;right:12%;font-size:40px}.chapter-page .bone1{bottom:17%;left:12%;font-size:38px}
+.photo-page{background:#fbf6e9}.photo-layout{height:100%;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.photo-grid{width:100%;height:76%;display:grid;gap:22px;align-items:center;justify-items:center;transform:translateY(-2%);min-height:0}.photo-grid.count-1{grid-template-columns:1fr}.photo-grid.count-2{grid-template-columns:1fr 1fr}.photo-grid.count-3{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}.photo-grid.count-3 .photo-card:first-child{grid-column:1 / -1}.photo-grid.count-4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}.photo-card{margin:0;padding:9px;background:#fffdf8;border:1px solid #e0cfad;box-shadow:0 10px 24px rgba(70,45,20,.15);display:flex;align-items:center;justify-content:center;cursor:zoom-in;transition:transform .22s ease,box-shadow .22s ease;box-sizing:border-box;min-width:0;min-height:0;overflow:visible}.photo-card img{display:block;width:100%;height:100%;object-fit:contain;flex:0 0 auto}.photo-card:hover{box-shadow:0 14px 30px rgba(70,45,20,.22);transform:translateY(-3px) rotate(0deg) scale(1.015)}.photo-grid.count-1 .photo-card,.photo-grid.count-2 .photo-card,.photo-grid.count-3 .photo-card,.photo-grid.count-4 .photo-card{width:auto;height:auto}.photo-card:nth-child(1){transform:rotate(-2.5deg)}.photo-card:nth-child(2){transform:rotate(1.8deg)}.photo-card:nth-child(3){transform:rotate(-1.4deg)}.photo-card:nth-child(4){transform:rotate(2.2deg)}.photo-card:hover:nth-child(n){transform:translateY(-3px) rotate(0deg) scale(1.015)}.photo-note{position:absolute;left:50%;bottom:4%;transform:translateX(-50%) rotate(-1deg);font-family:'Caveat';font-size:25px;color:var(--brown);white-space:nowrap;z-index:3}.collage-page .photo-note{display:none}.lightbox{position:fixed;inset:0;z-index:200;background:rgba(38,29,20,.82);backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:24px}.lightbox.open{display:flex}.lightbox-inner{position:relative;max-width:min(94vw,1100px);max-height:92vh;display:flex;align-items:center;justify-content:center}.lightbox img,.lightbox video{display:block;max-width:92vw;max-height:88vh;width:auto;height:auto;object-fit:contain;background:#fffdf8;padding:10px;box-shadow:0 22px 70px rgba(0,0,0,.4)}.lightbox video{background:#18130f}.lightbox-close{position:fixed;right:20px;top:18px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,250,240,.94);color:var(--brown);font-size:28px;line-height:1;cursor:pointer}.lightbox-hint{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);color:#fff7e9;font-size:13px;text-align:center;opacity:.9}
+@media (max-width:720px){.photo-grid{gap:12px;height:72%;transform:translateY(-3%)}.photo-grid.count-1 .photo-card,.photo-grid.count-2 .photo-card,.photo-grid.count-3 .photo-card,.photo-grid.count-4 .photo-card{width:auto;height:auto}.photo-note{font-size:21px;bottom:3%;max-width:86%;text-align:center;white-space:normal}.collage-page .photo-note{display:none}.lightbox{padding:12px}.lightbox img,.lightbox video{max-width:94vw;max-height:84vh}.lightbox-close{right:12px;top:10px}.lightbox-hint{bottom:10px;font-size:12px}}
+.text-photo{display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center;height:100%}.text-photo figure{margin:0;padding:10px;background:#fffdf8;border:1px solid #e0cfad;box-shadow:0 12px 30px rgba(70,45,20,.15);transform:rotate(-1.5deg)}.text-photo img{display:block;max-width:100%;max-height:470px;width:auto;height:auto;object-fit:contain;margin:auto}.note h3{font-family:'Caveat';font-size:54px;color:var(--brown);line-height:.9;margin:0 0 12px}.note p{color:#6f5e49;font-size:16px}.note .little{font-size:42px;color:var(--terracotta)}
+.video-page .page-content{align-items:center}.video-frame{width:min(76%,540px);height:78%;background:#eadfc6;padding:13px;box-shadow:0 15px 35px rgba(70,45,20,.18);transform:rotate(.5deg);display:flex;align-items:center;justify-content:center;cursor:zoom-in;transition:transform .22s ease,box-shadow .22s ease;box-sizing:border-box}.video-frame video{max-width:100%;max-height:100%;width:auto;height:auto;display:block;background:#33291e;pointer-events:none}.video-frame:hover{box-shadow:0 20px 42px rgba(70,45,20,.25);transform:translateY(-4px) rotate(0deg) scale(1.02)}.video-title{font-family:'Caveat';font-size:28px;color:var(--brown);margin-top:10px}
+.final-page{background:#f1e5cd}.final-page .page-content{text-align:center;align-items:center;justify-content:center;padding:0 9%}.final-page h2{font-family:'Caveat';font-size:clamp(42px,6vw,66px);line-height:.95;color:var(--brown);margin:22px 0 5px}.final-page p{color:#6f5e49;max-width:570px;margin:0}.qr-page{background:#eee5d0}.qr-card{width:min(360px,90%);margin:auto;background:var(--paper);border:1px dashed var(--brown2);padding:26px;text-align:center;box-shadow:0 12px 28px rgba(70,45,20,.12)}.qr-card h2{font-family:'Caveat';font-size:52px;color:var(--brown);margin:0}.qr-card p{color:#6d5a42;margin:0 0 15px}.qr-box{width:190px;height:190px;margin:auto;background:#fff;display:grid;place-items:center;border:1px solid #dfcfaf}.qr-box span{font-size:12px;color:#8a765d}
+.controls{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:14px;background:rgba(255,250,240,.92);border:1px solid var(--line);border-radius:999px;padding:8px 12px;box-shadow:0 10px 28px rgba(60,40,18,.18);backdrop-filter:blur(10px)}.control-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fffaf0;color:var(--brown);cursor:pointer;font-size:20px}.control-btn:disabled{opacity:.35;cursor:default}.progress{font-size:12px;color:#7a684f;min-width:76px;text-align:center}.hint{position:fixed;right:20px;bottom:22px;z-index:25;color:#7c6a51;font-size:11px;background:rgba(255,250,240,.78);padding:7px 10px;border-radius:999px;border:1px solid rgba(216,198,164,.7)}
+@media(max-width:700px){.album-stage{padding:12px 9px 82px}.book-wrap{width:96vw;height:calc(100svh - 118px);min-height:520px}.book:before{width:10px}.page-inner{padding:24px 20px}.book{border-radius:10px 14px 14px 10px}.page.left{border-radius:10px 0 0 10px}.page.right{border-radius:0 10px 10px 0}.cover-copy{inset:0}.cover h1{font-size:clamp(72px,17vw,108px)}.cover h2{font-size:clamp(20px,4.5vw,26px)}.index-title{font-size:52px}.index-row{font-size:23px;padding:11px 0}.text-photo{grid-template-columns:1fr;gap:14px;overflow:auto;padding-bottom:22px}.text-photo figure{max-height:53%}.text-photo img{max-height:300px}.note{text-align:center}.note h3{font-size:42px}.collage{gap:12px}.collage img{max-height:220px}.video-frame{width:82%;height:72%}.final-photo{max-height:54%}.final-page h2{font-size:43px}.hint{display:none}}
+@media(max-height:650px) and (orientation:landscape){.book-wrap{height:calc(100svh - 100px);min-height:430px}.page-inner{padding:20px 32px}.cover-copy{right:5%;width:42%}.cover h1{font-size:70px}}
+@media(prefers-reduced-motion:reduce){.page{transition:none}}
+@media (max-width:720px){.book-wrap{height:calc(100svh - 132px);min-height:430px}.cover-overlay{left:2%!important;top:2%!important;width:96%!important;height:96%!important}.cover-overlay:before{bottom:-11px;height:13px;left:9px;right:5px}.cover-spine{width:24px}.cover-edge{right:11px}.cover h1{font-size:clamp(64px,16vw,100px)}.cover h2{font-size:clamp(19px,4.2vw,25px)}}
+</style>
+</head>
+<body>
+<div class="access" id="access">
+  <div class="access-card">
+    <div class="mini-paw">🐾</div><h2>Vicente</h2>
+    <p>Este recuerdo es privado.<br>Ingresá la contraseña para continuar.</p>
+    <div class="pass-wrap"><input id="password" type="password" placeholder="Contraseña" autocomplete="off" /></div>
+    <button class="access-btn" id="enterBtn">ABRIR ÁLBUM · 🐾</button><div class="error" id="error"></div>
+  </div>
+</div>
+
+<main id="album">
+<section class="album-stage" aria-label="Álbum digital de Vicente">
+<div class="book-wrap" id="bookWrap"><div class="book" id="book"></div></div>
+</section>
+<div class="controls">
+  <button class="control-btn" id="prevBtn" aria-label="Página anterior">‹</button>
+  <div class="progress" id="progress">Portada</div>
+  <button class="control-btn" id="nextBtn" aria-label="Página siguiente">›</button>
+</div>
+<div class="hint">Deslizá para pasar de página · También podés usar las flechas</div>
+</main>
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar foto">×</button>
+  <div class="lightbox-inner"><img id="lightboxImg" src="" alt="Foto ampliada de Vicente"><video id="lightboxVideo" controls playsinline preload="metadata"></video></div>
+  <div class="lightbox-hint">Tocá afuera o × para volver al álbum</div>
+</div>
+
+<script>
+const ACCESS_PASSWORD='vicente';
+const access=document.getElementById('access'), album=document.getElementById('album'), input=document.getElementById('password'), error=document.getElementById('error');
+function enter(){if(input.value.toLowerCase()===ACCESS_PASSWORD){access.classList.add('hidden');album.style.display='block';sessionStorage.setItem('vicente_access','1');window.scrollTo(0,0);}else{error.textContent='La contraseña no es correcta. Probá nuevamente.';input.select();}}
+document.getElementById('enterBtn').addEventListener('click',enter);input.addEventListener('keydown',e=>{if(e.key==='Enter')enter();});
+if(sessionStorage.getItem('vicente_access')==='1'){access.classList.add('hidden');album.style.display='block';}
+
+const pages=[
+ {type:'cover',title:'Vicente',subtitle:'Un amor para toda la vida',years:'2008 — 2024'},
+ {type:'dedication',pageNo:1,title:'Para Vicente',text:'Hay compañeros que llegan a nuestra vida y terminan convirtiéndose en parte de ella. Este álbum guarda algunos de los tantos momentos que compartimos juntos.'},
+ {type:'index',pageNo:2},
+ {type:'chapter',number:'Capítulo I',title:'El comienzo',desc:'Así empieza la historia de Vicente y de todos los momentos que vinieron después.',deco:'🐾  ♡  🏠',pageNo:3},
+ {type:'photo',photo:'assets/images/photo-01.jpg',pageNo:4},
+ {type:'photo',photo:'assets/images/photo-02.jpg',pageNo:5},
+ {type:'photo',photo:'assets/images/photo-03.jpg',pageNo:6},
+ {type:'photo',photo:'assets/images/photo-04.jpg',pageNo:7},
+ {type:'photo',photo:'assets/images/photo-05.jpg',pageNo:8},
+ {type:'photo',photo:'assets/images/photo-06.jpg',pageNo:9},
+ {type:'photo',photo:'assets/images/photo-07.jpg',pageNo:10},
+ {type:'chapter',number:'Capítulo II',title:'El rey de la casa',desc:'Porque, aunque nadie lo dijera en voz alta, todos sabíamos quién mandaba.',deco:'🏠  🐾  🦴',pageNo:11},
+ {type:'photo',photo:'assets/images/photo-08.jpg',pageNo:12},
+ {type:'photo',photo:'assets/images/photo-10.jpg',pageNo:13},
+ {type:'photo',photo:'assets/images/photo-11.jpg',pageNo:14},
+ {type:'photo',photo:'assets/images/photo-12.jpg',pageNo:15},
+ {type:'chapter',number:'Capítulo III',title:'Vicente y su familia',desc:'Los recuerdos más importantes siempre fueron los compartidos.',deco:'♡  🐾  ♡',pageNo:16},
+ {type:'photo',photo:'assets/images/photo-11.jpg',pageNo:17},
+ {type:'photo',photo:'assets/images/photo-08.jpg',pageNo:18},
+ {type:'photo',photo:'assets/images/photo-02.jpg',pageNo:19},
+ {type:'chapter',number:'Capítulo IV',title:'Momentos inolvidables',desc:'Esos momentos que no necesitan explicación para volver a hacernos sonreír.',deco:'🐾  🦴  ♡',pageNo:20},
+ {type:'photo',photo:'assets/images/photo-06.jpg',pageNo:21},
+ {type:'photo',photo:'assets/images/photo-07.jpg',pageNo:22},
+ {type:'photo',photo:'assets/images/photo-09.jpg',pageNo:23},
+ {type:'photo',photo:'assets/images/photo-10.jpg',pageNo:24},
+ {type:'video',video:'assets/videos/video-01.mp4',poster:'assets/posters/video-01.jpg',title:'Un momento para volver a sentir',pageNo:25},
+ {type:'video',video:'assets/videos/video-02.mp4',poster:'assets/posters/video-02.jpg',title:'Vicente en movimiento',pageNo:26},
+ {type:'video',video:'assets/videos/video-03.mp4',poster:'assets/posters/video-03.jpg',title:'Otra memoria que queda',pageNo:27},
+ {type:'video',video:'assets/videos/video-04.mp4',poster:'assets/posters/video-04.jpg',title:'Un pedacito de Vicente',pageNo:28},
+ {type:'final',photo:'assets/images/photo-06.jpg',title:'Hay amores que no terminan cuando se van.',text:'Gracias por tantos años, Vicente. Por cada recibimiento, cada mirada, cada locura y cada momento compartido.',pageNo:29},
+];
+
+const chapterPages=pages.filter(p=>p.type==='chapter').map(p=>({title:p.number.replace('Capítulo ','')+' — '+p.title,page:p.pageNo}));
+const book=document.getElementById('book');
+function pageNum(n){return n?`<div class="page-num">${n}</div>`:''}
+function renderPage(p,i){
+ const el=document.createElement('article');el.className='page '+p.type+'-page';el.dataset.index=i;let inner='';
+ if(p.type==='cover') inner=`<div class="page-inner"><span class="cover-spine"></span><span class="cover-edge"></span><div class="cover-deco">
+<span class="paw" style="left:5%;top:10%">🐾</span><span class="paw" style="left:17%;top:17%">🐾</span><span class="paw" style="left:30%;top:8%">🐾</span><span class="paw" style="left:43%;top:15%">🐾</span><span class="paw" style="right:31%;top:9%">🐾</span><span class="paw" style="right:18%;top:18%">🐾</span><span class="paw" style="right:6%;top:11%">🐾</span>
+<span class="paw" style="left:6%;bottom:14%">🐾</span><span class="paw" style="left:20%;bottom:8%">🐾</span><span class="paw" style="left:34%;bottom:15%">🐾</span><span class="paw" style="right:34%;bottom:9%">🐾</span><span class="paw" style="right:20%;bottom:16%">🐾</span><span class="paw" style="right:5%;bottom:12%">🐾</span>
+<span class="paw" style="left:10%;top:37%">🐾</span><span class="paw" style="right:10%;top:40%">🐾</span><span class="paw" style="left:12%;bottom:34%">🐾</span><span class="paw" style="right:12%;bottom:31%">🐾</span>
+<span class="bone" style="left:11%;top:23%">🦴</span><span class="bone" style="left:24%;top:31%">🦴</span><span class="bone" style="left:7%;top:55%">🦴</span><span class="bone" style="left:25%;bottom:22%">🦴</span><span class="bone" style="right:9%;top:24%">🦴</span><span class="bone" style="right:23%;top:32%">🦴</span><span class="bone" style="right:7%;top:57%">🦴</span><span class="bone" style="right:25%;bottom:23%">🦴</span>
+<span class="house" style="left:8%;top:68%">🏠</span><span class="house" style="left:16%;top:27%">🏠</span><span class="house" style="right:8%;top:67%">🏠</span><span class="house" style="right:16%;top:28%">🏠</span><span class="heart" style="left:38%;top:24%">♡</span><span class="heart" style="right:38%;top:25%">♡</span><span class="heart" style="left:38%;bottom:25%">♡</span><span class="heart" style="right:38%;bottom:24%">♡</span></div><div class="cover-copy"><span class="eyebrow">Álbum digital privado</span><h1>${p.title}</h1><h2>${p.subtitle}</h2><div class="years"><span>🏠</span><span>${p.years}</span></div><button class="open-cover-btn" id="openCoverBtn" type="button">📖&nbsp; Abrir álbum</button></div></div>`;
+ if(p.type==='dedication') inner=`<div class="page-inner"><div class="page-content dedication-page"><div class="paw" style="left:8%;top:12%;font-size:42px">🐾</div><div class="bone" style="right:11%;top:16%;font-size:28px">🦴</div><div class="heart" style="right:18%;bottom:17%;font-size:34px">♡</div><div class="paw" style="left:15%;bottom:19%;font-size:34px">🐾</div><div class="house" style="right:8%;bottom:10%;font-size:34px">🏠</div><div class="dedication-mark">♡ 🐾 ♡</div><h2>${p.title}</h2><p>${p.text}</p><div class="dedication-mark">🦴</div></div></div>${pageNum(p.pageNo)}`;
+ if(p.type==='index') inner=`<div class="page-inner index-page"><div class="page-content"><div class="paw" style="left:5%;top:4%;font-size:38px">🐾</div><div class="heart" style="right:7%;top:8%;font-size:34px">♡</div><h2 class="index-title">Índice</h2><p class="index-sub">Abrí cada capítulo y volvé a recorrer nuestra historia.</p><div class="index-list">${chapterPages.map(c=>`<div class="index-row"><span>${c.title}</span><span class="dots"></span><span class="pg">Pág. ${c.page}</span></div>`).join('')}</div><div class="house" style="right:10%;bottom:7%;font-size:34px">🏠</div></div></div>${pageNum(p.pageNo)}`;
+ if(p.type==='chapter') inner=`<div class="page-inner"><div class="page-content"><span class="chapter-label">${p.number}</span><h2>${p.title}</h2><p>${p.desc}</p><div class="chapter-deco">${p.deco}</div></div><span class="paw paw1">🐾</span><span class="house house1">🏠</span><span class="bone bone1">🦴</span><span class="paw paw2">🐾</span></div>${pageNum(p.pageNo)}`;
+ if(p.type==='photo') { const photos=[p.photo]; inner=`<div class="page-inner"><div class="photo-layout"><div class="photo-grid count-1">${photos.map(x=>`<figure class="photo-card" data-photo="${x}"><img src="${x}" alt="Recuerdo de Vicente"></figure>`).join('')}</div><div class="paw" style="right:5%;top:8%;font-size:34px">🐾</div><div class="bone" style="left:5%;bottom:12%;font-size:28px">🦴</div></div></div>${pageNum(p.pageNo)}`; }
+ if(p.type==='collage') { const photos=p.photos||[]; const count=Math.min(Math.max(photos.length,1),4); inner=`<div class="page-inner"><div class="photo-layout"><div class="photo-grid count-${count}">${photos.slice(0,4).map(x=>`<figure class="photo-card" data-photo="${x}"><img src="${x}" alt="Recuerdo de Vicente"></figure>`).join('')}</div><div class="paw" style="right:5%;top:6%;font-size:32px">🐾</div></div></div>${pageNum(p.pageNo)}`; }
+ if(p.type==='textphoto') inner=`<div class="page-inner"><div class="text-photo"><figure><img src="${p.photo}" alt="Vicente y su familia"></figure><div class="note"><div class="little">♡</div><h3>${p.title}</h3><p>${p.text}</p><div class="script" style="font-size:30px;color:#78845a">Para siempre.</div></div></div><div class="paw" style="right:3%;bottom:5%;font-size:34px">🐾</div></div>${pageNum(p.pageNo)}`;
+ if(p.type==='video') inner=`<div class="page-inner"><div class="page-content video-page"><div class="video-frame" data-video="${p.video}" data-poster="${p.poster}"><video preload="metadata" poster="${p.poster}" muted playsinline><source src="${p.video}" type="video/mp4"></video></div><div class="video-title">${p.title}</div><div class="paw" style="right:4%;top:5%;font-size:32px">🐾</div></div></div>${pageNum(p.pageNo)}`;
+ if(p.type==='final') inner=`<div class="page-inner"><div class="page-content final-page"><div class="paw" style="left:9%;top:12%;font-size:38px">🐾</div><div class="house" style="right:10%;top:14%;font-size:34px">🏠</div><div class="bone" style="left:12%;bottom:18%;font-size:28px">🦴</div><div class="heart" style="right:14%;bottom:17%;font-size:34px">♡</div><h2>${p.title}</h2><p>${p.text}</p><div class="heart" style="position:static;font-size:34px;margin-top:22px">♡ 🐾 ♡</div></div></div>${pageNum(p.pageNo)}`;
+ if(p.type==='qr') inner=`<div class="page-inner"><div class="page-content"><div class="qr-card"><h2>Vicente</h2><p>Un amor para toda la vida</p><div class="qr-box"><span>QR del álbum</span></div><strong>Escaneá para volver a verlo</strong><p style="font-size:11px;margin-top:12px">En la versión publicada, este código apuntará automáticamente a la URL definitiva del álbum.</p></div></div></div>${pageNum(p.pageNo)}`;
+ el.innerHTML=inner;return el;
+}
+
+const coverEl=renderPage(pages[0],0);
+const allPageEls=pages.slice(1).map((p,i)=>renderPage(p,i+1));
+const spreads=[];
+// The cover is a separate closed-book layer, not a page. Opening it reveals pages 1 and 2.
+spreads.push([allPageEls[0],allPageEls[1]]);
+// From page 3 onward we continue as true open-book spreads.
+for(let i=2;i<allPageEls.length;i+=2) spreads.push(allPageEls.slice(i,i+2));
+function showSpread(){
+ book.innerHTML='';
+ book.classList.toggle('cover-mode',current===0);
+ if(current===0){
+   const under=document.createElement('div');
+   under.className='cover-underlay';
+   const inner=spreads[0];
+   inner.forEach((el,idx)=>{el.classList.remove('hidden-page');el.classList.add(idx===0?'left':'right');el.style.flex='1 1 50%';el.style.borderRight='';under.appendChild(el);});
+   book.appendChild(under);
+   coverEl.classList.remove('hidden-page','left','right','opening');
+   coverEl.classList.add('cover-overlay');
+   book.appendChild(coverEl);
+   queuePhotoSizing();
+   return;
+ }
+ const pair=spreads[current-1];
+ pair.forEach((el,idx)=>{el.classList.remove('hidden-page');el.classList.add(idx===0?'left':'right');book.appendChild(el);});
+ queuePhotoSizing();
+ if(pair.length===1){pair[0].classList.add('left');pair[0].style.flex='1 1 100%';pair[0].style.borderRight='1px solid #d9c7a5';}
+ else {pair.forEach(el=>{el.style.flex='1 1 50%';el.style.borderRight='';});}
+}
+let current=0;const progress=document.getElementById('progress');const prev=document.getElementById('prevBtn');const next=document.getElementById('nextBtn');
+const lightbox=document.getElementById('lightbox'),lightboxImg=document.getElementById('lightboxImg'),lightboxVideo=document.getElementById('lightboxVideo'),lightboxClose=document.getElementById('lightboxClose');
+lightboxVideo.style.display='none';
+function openLightbox(src){lightboxImg.src=src;lightboxImg.style.display='block';lightboxVideo.style.display='none';lightboxVideo.pause();lightboxVideo.removeAttribute('src');lightbox.classList.add('open');lightbox.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
+function openVideoLightbox(src,poster){lightboxImg.style.display='none';lightboxImg.src='';lightboxVideo.style.display='block';lightboxVideo.poster=poster||'';lightboxVideo.src=src;lightboxVideo.currentTime=0;lightbox.classList.add('open');lightbox.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
+function closeLightbox(){lightbox.classList.remove('open');lightbox.setAttribute('aria-hidden','true');lightboxImg.src='';lightboxImg.style.display='block';lightboxVideo.pause();lightboxVideo.removeAttribute('src');lightboxVideo.load();lightboxVideo.style.display='none';document.body.style.overflow='';}
+function sizePhotoCards(){
+  document.querySelectorAll('.photo-card').forEach(card=>{
+    const img=card.querySelector('img');
+    const layout=card.closest('.photo-layout');
+    if(!img || !layout || !img.naturalWidth || !img.naturalHeight) return;
+    const ratio=img.naturalWidth/img.naturalHeight;
+    const maxW=layout.clientWidth*(window.innerWidth<=720 ? .84 : .80);
+    const maxH=layout.clientHeight*(window.innerWidth<=720 ? .80 : .82);
+    let w,h;
+    if(ratio>=1){ w=Math.min(maxW, maxH*ratio); h=w/ratio; }
+    else { h=Math.min(maxH, maxW/ratio); w=h*ratio; }
+    card.style.width=`${Math.round(w+18)}px`;
+    card.style.height=`${Math.round(h+18)}px`;
+  });
+}
+function queuePhotoSizing(){ requestAnimationFrame(()=>requestAnimationFrame(sizePhotoCards)); }
+window.addEventListener('resize',sizePhotoCards);
+document.querySelectorAll('.photo-card img').forEach(img=>{ if(img.complete) img.addEventListener('load',queuePhotoSizing); else img.addEventListener('load',queuePhotoSizing); });
+queuePhotoSizing();
+
+book.addEventListener('click',e=>{const card=e.target.closest('.photo-card');if(card){openLightbox(card.dataset.photo);return;}const videoFrame=e.target.closest('.video-frame');if(videoFrame){openVideoLightbox(videoFrame.dataset.video,videoFrame.dataset.poster);}});
+lightboxClose.addEventListener('click',closeLightbox);lightbox.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox();});
+function update(){prev.disabled=current===0;next.disabled=current===spreads.length-1;const pair=current===0?[]:spreads[current-1];const nums=pair.map(el=>Number(el.dataset.index)).filter(i=>Number.isFinite(i)).map(i=>pages[i]?.pageNo).filter(Boolean);if(current===0)progress.textContent='Portada';else if(nums.length===2)progress.textContent=`Pág. ${nums[0]} - ${nums[1]}`;else if(nums.length===1)progress.textContent=`Pág. ${nums[0]}`;else progress.textContent='Álbum';showSpread();}
+function goNext(){if(current<spreads.length-1){current++;update();}}
+function goPrev(){if(current>0){current--;update();}}
+next.addEventListener('click',goNext);prev.addEventListener('click',goPrev);let openingCover=false;
+function openCover(){
+ if(openingCover || current!==0) return;
+ const cover=document.querySelector('.cover-overlay');
+ if(!cover) return;
+ openingCover=true;
+ cover.classList.add('opening');
+ setTimeout(()=>{current=1;openingCover=false;update();},1050);
+}
+document.addEventListener('click',e=>{if(e.target.closest('#openCoverBtn')){e.preventDefault();e.stopPropagation();openCover();}});
+document.addEventListener('keydown',e=>{if(album.style.display!=='block')return;if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();if(current===0)openCover();else goNext()}if(e.key==='ArrowLeft'){e.preventDefault();goPrev()}});
+let sx=0,sy=0,dragging=false;const wrap=document.getElementById('bookWrap');
+wrap.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;sx=e.clientX;sy=e.clientY;dragging=true;});
+wrap.addEventListener('pointerup',e=>{if(!dragging)return;dragging=false;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.15){if(dx<0){if(current===0)openCover();else goNext();}else if(current>0)goPrev();}});
+update();
+</script>
+</body>
+</html>
