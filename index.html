@@ -541,7 +541,7 @@ function update(){
   }
 
   prev.disabled=current===0;
-  next.disabled=current===spreads.length-1;
+  next.disabled=current===spreads.length;
 
   const pair=current===0?[]:spreads[current-1];
 
@@ -572,7 +572,7 @@ function goNext(){
     return;
   }
 
-  if(current<spreads.length-1){
+  if(current<spreads.length){
     current++;
     update();
   }
